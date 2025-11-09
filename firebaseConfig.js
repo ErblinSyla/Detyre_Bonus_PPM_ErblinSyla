@@ -1,5 +1,6 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getAuth } from "firebase/auth";
+import { Platform } from "react-native";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD39iKHSB9qGamCJukxTqXA0oZbkHRxlsM",
@@ -8,8 +9,16 @@ const firebaseConfig = {
   storageBucket: "detyra-bonus.firebasestorage.app",
   messagingSenderId: "819624837325",
   appId: "1:819624837325:web:5f6f57439702306c68a984",
-  measurementId: "G-P8V08N9TV9",
 };
 
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+const auth = getAuth(app);
+
+if (Platform.OS !== "web") {
+  const { getReactNativePersistence } = require("firebase/auth");
+  const AsyncStorage =
+    require("@react-native-async-storage/async-storage").default;
+  auth.setPersistence(getReactNativePersistence(AsyncStorage));
+}
+
+export { auth };
