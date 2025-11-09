@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, StyleSheet, Button } from "react-native";
+import { View, Text, StyleSheet, Button, Alert } from "react-native";
 import { useRouter } from "expo-router";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebaseConfig";
@@ -7,9 +7,13 @@ import { auth } from "../firebaseConfig";
 export default function WelcomeScreen() {
   const router = useRouter();
 
-  const handleLogout = () => {
-    signOut(auth);
-    router.replace("/");
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.replace("/");
+    } catch (error) {
+      Alert.alert("Logout Failed", error.message);
+    }
   };
 
   return (
